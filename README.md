@@ -38,7 +38,7 @@ npx newman run postman/dummyjson.postman_collection.json \
 ## What is covered
 
 - Login with valid credentials, a wrong password and an empty body. `/auth/me` with no token, with the bearer token, with the cookie the login sets, with a wrong token and with a malformed one.
-- Product list with paging, a single product, search and a category listing.
+- Product list with paging, a single product, search and a category listing. The second page is checked against the ids from the first page, so a paging call that ignores `skip` fails.
 - Create, PUT, PATCH and DELETE on a seed product.
 - Error responses: 404 for an unknown product, 400 for an invalid `limit`, and the id returned by create that cannot be fetched afterwards.
 
@@ -46,11 +46,11 @@ Requests sit in five folders: `01 Auth`, `02 Products - read`, `03 Products - wr
 
 ## Read this before the tests
 
-DummyJSON is a mock API, so some endpoints only pretend to write. `POST /products/add` echoes the object and stores nothing, `DELETE` marks the product deleted while `GET` still returns it, and `PUT` merges fields instead of replacing the object. The tests assert what the API actually does. `docs/exploratory-notes.md` has the full list of what I found and what I would ask about.
+DummyJSON is a mock API, so some endpoints only pretend to write. `POST /products/add` echoes the object and stores nothing, `DELETE` marks the product deleted while `GET` still returns it, and `PUT` merges fields instead of replacing the object. The tests assert what the API actually does. `docs/exploratory-notes.md` has the full list of what I found, and `docs/bug-reports.md` has the two problems I reported: a malformed token answering 500, and write endpoints accepting requests with no token.
 
 ## Folder order
 
-Folders 01 to 04 are meant to run in order. `01 Auth` writes `accessToken` to the environment, and `03 Products - write` writes `createdId`, which `04 Error handling` reads. Running `03` or `04` alone on a fresh environment will fail on those variables.
+Folders 01 to 04 are meant to run in order. `01 Auth` writes `accessToken` to the environment, `02 Products - read` writes the first page ids that the paging request compares against, and `03 Products - write` writes `createdId`, which `04 Error handling` reads. Running `03` or `04` alone on a fresh environment will fail on those variables.
 
 ## Credentials
 
