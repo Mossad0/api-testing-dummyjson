@@ -6,7 +6,7 @@ Notes from working through the endpoints by hand on 16 December 2026, before wri
 
 - `POST /auth/login` sets two cookies, `accessToken` and `refreshToken`, both HttpOnly. `GET /auth/me` answers 200 from the cookie alone, with no `Authorization` header. A browser client never needs the header. Both paths are in the collection, one request each.
 - Wrong password: 400 `{"message":"Invalid credentials"}`. Empty body: 400 `Username and password required`.
-- Wrong but well formed token: 401 `Invalid/Expired Token!`. Malformed token (`abc.def.ghi`): 500 `{"message":"invalid token"}`. A 500 for bad input looks wrong to me; I would raise it and expect 401. The test checks the message and accepts 401 or 500 so that a fix does not turn the run red.
+- Wrong but well formed token: 401 `Invalid/Expired Token!`. Malformed token (`abc.def.ghi`): 500 `{"message":"invalid token"}`. The 500 is written up as API-01 in `bug-reports.md`; the test checks the message and accepts 401 or 500 so that a fix does not turn the run red.
 - `refreshToken` comes back from login but there is no endpoint to use it. Token expiry is untested.
 
 ## Products
@@ -23,11 +23,9 @@ Notes from working through the endpoints by hand on 16 December 2026, before wri
 - `PUT /products/{id}` merges. Fields left out of the body keep their old values, so it behaves like PATCH. A real PUT would replace the object and drop the rest. Fine for a mock API, but it changes what the assertion can say.
 - `PATCH` changes only the fields it receives.
 - `DELETE` answers 200 with `isDeleted: true` and `deletedOn`, and `GET` on the same id still returns 200.
-- Writes work with no token at all. `PUT` and `DELETE` returned 200 without an `Authorization` header; only `/auth/me` checks it.
+- Writes work with no token at all. `PUT` and `DELETE` returned 200 without an `Authorization` header; only `/auth/me` checks it. That is API-02 in `bug-reports.md`.
 
 ## Open questions
 
 - Does `limit=0` mean "all products" on purpose, or should it return an empty page?
-- Should a malformed token really produce 500?
-- Should the write endpoints require a token? Right now anyone can change a product.
 - `POST /products/add` returns the same id every time. If a client stores that id, the next create will look like the same product.
