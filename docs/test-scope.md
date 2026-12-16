@@ -12,7 +12,7 @@ API under test: `https://dummyjson.com`. Public, no key. Demo login: `emilys` / 
 | 04 Error handling | 6 | Unknown product, invalid `limit`, login without credentials, wrong token, malformed token, created id that is not in the catalogue |
 | 05 Data driven | 2 | Create from CSV row, category listing from the same row |
 
-21 requests in the collection. A full `npm test` executes 25 requests and 49 assertions: 19 requests in folders 01 to 04, then 6 requests from the three CSV rows.
+21 requests in the collection. A full `npm test` executes 25 requests and 50 assertions: 19 requests in folders 01 to 04, then 6 requests from the three CSV rows.
 
 ## Not covered
 
@@ -32,7 +32,7 @@ API under test: `https://dummyjson.com`. Public, no key. Demo login: `emilys` / 
 | Login - wrong password | 400, `Invalid credentials`, no token |
 | List products - first page | 200, 10 products, `skip` 0, `total` above 10 |
 | Get a single product | 200, id matches the requested one |
-| Second page skips the first | 200, `skip` 10, 10 products, first id differs |
+| Second page skips the first | 200, `skip` 10, 10 products, none of the ids were on the first page |
 | Search products | 200, between 1 and 5 products, `total` not below the returned count |
 | Create product | 201, echoes title, price and stock |
 | Replace product | 200, new title and price |
@@ -46,6 +46,10 @@ API under test: `https://dummyjson.com`. Public, no key. Demo login: `emilys` / 
 | Created product is not in the catalogue | 404, message names the created id |
 | Create product from row | 201, echoes the CSV values as numbers and strings |
 | Category from row exists | 200, every product in the response has that category |
+
+## Problems found
+
+Two are written up in `bug-reports.md`: a malformed token answering 500 instead of 4xx (API-01), and write endpoints accepting requests with no token (API-02).
 
 ## How a run is put together
 
