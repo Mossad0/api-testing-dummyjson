@@ -1,0 +1,16 @@
+{
+  "name": "dummyjson-api-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Postman collection and Newman runner for the public DummyJSON API",
+  "scripts": {
+    "test": "npm run test:collection && npm run test:data",
+    "test:collection": "newman run postman/dummyjson.postman_collection.json -e postman/env/dummyjson.postman_environment.json --folder \"01 Auth\" --folder \"02 Products - read\" --folder \"03 Products - write\" --folder \"04 Error handling\" -r cli,htmlextra --reporter-htmlextra-export reports/api-report.html --reporter-htmlextra-title \"DummyJSON API - collection run\"",
+    "test:data": "newman run postman/dummyjson.postman_collection.json -e postman/env/dummyjson.postman_environment.json --folder \"05 Data driven\" -d postman/data/products.csv -r cli,htmlextra --reporter-htmlextra-export reports/data-driven-report.html --reporter-htmlextra-title \"DummyJSON API - data driven run\"",
+    "report": "node -e \"console.log('Open reports/api-report.html in a browser')\""
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
