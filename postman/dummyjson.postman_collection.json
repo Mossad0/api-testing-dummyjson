@@ -292,7 +292,13 @@
                   "        pm.expect(product.title).to.be.a('string').and.not.empty;",
                   "        pm.expect(product.price).to.be.a('number');",
                   "    });",
-                  "});"
+                  "});",
+                  "",
+                  "// The next request compares against these ids, so a skipped page cannot pass",
+                  "// just because the API ignored the skip parameter.",
+                  "pm.environment.set('firstPageIds', body.products.map(function (product) {",
+                  "    return product.id;",
+                  "}).join(','));"
                 ]
               }
             }
@@ -373,16 +379,25 @@
                 "type": "text/javascript",
                 "exec": [
                   "const body = pm.response.json();",
-                  "const firstPageId = Number(pm.environment.get('productId'));",
+                  "const firstPageIds = (pm.environment.get('firstPageIds') || '')",
+                  "    .split(',')",
+                  "    .filter(function (id) { return id !== ''; })",
+                  "    .map(Number);",
                   "",
                   "pm.test('status is 200', function () {",
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "pm.test('honours skip and returns other products', function () {",
+                  "pm.test('honours skip and returns a full page', function () {",
                   "    pm.expect(body.skip).to.eql(10);",
                   "    pm.expect(body.products).to.have.lengthOf(10);",
-                  "    pm.expect(body.products[0].id).to.not.eql(firstPageId);",
+                  "});",
+                  "",
+                  "pm.test('returns products that were not on the first page', function () {",
+                  "    pm.expect(firstPageIds, 'run \"List products - first page\" first').to.have.lengthOf(10);",
+                  "    body.products.forEach(function (product) {",
+                  "        pm.expect(firstPageIds).to.not.include(product.id);",
+                  "    });",
                   "});"
                 ]
               }
