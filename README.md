@@ -37,7 +37,7 @@ npx newman run postman/dummyjson.postman_collection.json \
 
 ## What is covered
 
-- Login with valid credentials, a wrong password and an empty body. `/auth/me` with no token, with the bearer token, with the cookie the login sets, with a wrong token and with a malformed one.
+- Login with valid credentials, a wrong password and an empty body. `/auth/me` with no token, with the bearer token, with the cookie the login sets, with a wrong token and with a malformed one. The requests that send a token clear the login cookie first, so a pass cannot come from the session cookie.
 - Product list with paging, a single product, search and a category listing. The second page is checked against the ids from the first page, so a paging call that ignores `skip` fails.
 - Create, PUT, PATCH and DELETE on a seed product.
 - Error responses: 404 for an unknown product, 400 for an invalid `limit`, and the id returned by create that cannot be fetched afterwards.
