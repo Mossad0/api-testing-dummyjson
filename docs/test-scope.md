@@ -28,7 +28,7 @@ API under test: `https://dummyjson.com`. Public, no key. Demo login: `emilys` / 
 | Login - valid credentials | 200, `accessToken` is a non-empty string |
 | Get current user - no token | 401, `Access Token is required` |
 | Get current user - cookie only | 200, the user the cookie belongs to |
-| Get current user - bearer token | 200, same user |
+| Get current user - bearer token | 200, same user; the login cookie is cleared first, so the header alone is what gets checked |
 | Login - wrong password | 400, `Invalid credentials`, no token |
 | List products - first page | 200, 10 products, `skip` 0, `total` above 10 |
 | Get a single product | 200, id matches the requested one |
