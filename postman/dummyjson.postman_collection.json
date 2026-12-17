@@ -161,6 +161,22 @@
           "name": "Get current user - bearer token",
           "event": [
             {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Login sets an accessToken cookie and /auth/me accepts it, so a passing",
+                  "// request here would prove nothing about the token. Clear the jar first.",
+                  "const meUrl = pm.variables.replaceIn('{{baseUrl}}/auth/me');",
+                  "pm.cookies.jar().clear(meUrl, function (error) {",
+                  "    if (error) {",
+                  "        console.error('Could not clear the cookie jar: ' + error);",
+                  "    }",
+                  "});"
+                ]
+              }
+            },
+            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
@@ -203,7 +219,8 @@
                 "me"
               ]
             }
-          }
+          },
+          "description": "Clears the login cookie first, so a 200 here proves the Authorization header was accepted on its own."
         },
         {
           "name": "Login - wrong password",
@@ -863,6 +880,22 @@
           "name": "Bad token",
           "event": [
             {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Login sets an accessToken cookie and /auth/me accepts it, so a passing",
+                  "// request here would prove nothing about the token. Clear the jar first.",
+                  "const meUrl = pm.variables.replaceIn('{{baseUrl}}/auth/me');",
+                  "pm.cookies.jar().clear(meUrl, function (error) {",
+                  "    if (error) {",
+                  "        console.error('Could not clear the cookie jar: ' + error);",
+                  "    }",
+                  "});"
+                ]
+              }
+            },
+            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
@@ -902,6 +935,22 @@
         {
           "name": "Malformed token",
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Login sets an accessToken cookie and /auth/me accepts it, so a passing",
+                  "// request here would prove nothing about the token. Clear the jar first.",
+                  "const meUrl = pm.variables.replaceIn('{{baseUrl}}/auth/me');",
+                  "pm.cookies.jar().clear(meUrl, function (error) {",
+                  "    if (error) {",
+                  "        console.error('Could not clear the cookie jar: ' + error);",
+                  "    }",
+                  "});"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
